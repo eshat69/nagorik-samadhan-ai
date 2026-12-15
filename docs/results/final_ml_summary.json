@@ -1,0 +1,20 @@
+{
+    "Project": "Nagorik Samadhan AI",
+    "Version": "1.0.0",
+    "Category Model": "Linear SVM",
+    "Category Accuracy": 0.9529806884970613,
+    "Category Macro F1": 0.9532561760335171,
+    "Severity Model": "Logistic Regression",
+    "Severity Accuracy": 0.4181360201511335,
+    "Severity Macro F1": 0.419373567702956,
+    "High Severity Recall": 0.470404984423676,
+    "Similarity Algorithm": "Cosine Similarity",
+    "Duplicate Review Threshold": 0.8,
+    "Duplicate Threshold Validated": false,
+    "Department Recommendation": "Enabled",
+    "Training Samples": 4763,
+    "Testing Samples": 1191,
+    "Deep Learning Required": false,
+    "GPU Required": false,
+    "Admin Review Required": true
+}
