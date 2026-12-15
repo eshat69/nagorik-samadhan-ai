@@ -1,0 +1,7 @@
+﻿Complaint,Category,Severity Suggestion,Department,Potential Duplicate,Duplicate Similarity,Admin Review
+হাসপাতালে জরুরি চিকিৎসা পাওয়া যাচ্ছে না।,Healthcare,High,Health Services,False,0.4046,True
+আমাদের এলাকায় তিন দিন ধরে পানি নেই।,Water,High,Water Supply Services,False,0.6742,True
+প্রতিদিন আট ঘণ্টা বিদ্যুৎ থাকে না।,Electricity,Low,Electricity Services,False,0.4933,True
+বাজারে খাদ্যে ভেজাল দেওয়া হচ্ছে।,Food,Low,Food Safety Services,False,0.3794,True
+এলাকার ময়লা নিয়মিত পরিষ্কার করা হয় না।,Waste,Low,Waste Management,False,0.4416,True
+রাস্তার বড় গর্তের কারণে দুর্ঘটনা ঘটছে।,Road & Transport,High,Road and Transport Services,False,0.4722,True
