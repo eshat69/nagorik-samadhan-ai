@@ -1,0 +1,17 @@
+{
+    "version": "1.0.0",
+    "algorithm": "Cosine Similarity",
+    "feature_extraction": "Character TF-IDF",
+    "ngram_range": [
+        2,
+        5
+    ],
+    "vocabulary_size": 20000,
+    "reference_complaints": 4763,
+    "reference_file": "banglapsg_train.csv",
+    "reference_sha256": "e3b4d0bf19bd73a1d37e302e488c4573e33f43f1a25c84148783cc4ea8cf041c",
+    "duplicate_review_threshold": 0.8,
+    "threshold_validated": false,
+    "automatic_duplicate_rejection": false,
+    "sklearn_version": "1.8.0"
+}
