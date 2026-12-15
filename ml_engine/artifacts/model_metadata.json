@@ -1,0 +1,16 @@
+{
+    "version": "1.0.0",
+    "framework": "scikit-learn",
+    "sklearn_version": "1.8.0",
+    "category": {
+        "model": "Linear SVM",
+        "features": "Character TF-IDF",
+        "cv_macro_f1": 0.9508
+    },
+    "severity": {
+        "model": "Logistic Regression",
+        "features": "Hybrid TF-IDF",
+        "cv_macro_f1": 0.4027611368689752,
+        "admin_review_required": true
+    }
+}
