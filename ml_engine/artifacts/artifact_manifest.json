@@ -1,0 +1,52 @@
+{
+    "version": "1.0.0",
+    "python_version": "3.13.5",
+    "sklearn_version": "1.8.0",
+    "artifacts": [
+        {
+            "File": "category_model.pkl",
+            "Size (KB)": 781.73,
+            "SHA256": "18c71b85c6476f05807c0223635773b7137fcb4476d08e26bbfd675a8093235f"
+        },
+        {
+            "File": "category_preprocessing.pkl",
+            "Size (KB)": 185.29,
+            "SHA256": "95c59e553a768ac21e18ad33463587862e7819d22dd7c6928b4cdcc2b6367dbb"
+        },
+        {
+            "File": "severity_model.pkl",
+            "Size (KB)": 923.11,
+            "SHA256": "f43c9b9b2f8a045eb36bad28e0191df92df5ceb94b3292301f9a987d572ac3c3"
+        },
+        {
+            "File": "severity_preprocessing.pkl",
+            "Size (KB)": 499.03,
+            "SHA256": "9bb5807846dc0a44cf7e96bd51d77b69a7ed99a8dd19d7978385910c7d4a852b"
+        },
+        {
+            "File": "similarity_preprocessing.pkl",
+            "Size (KB)": 185.29,
+            "SHA256": "95c59e553a768ac21e18ad33463587862e7819d22dd7c6928b4cdcc2b6367dbb"
+        },
+        {
+            "File": "model_metadata.json",
+            "Size (KB)": 0.41,
+            "SHA256": "c7537eb22dafa02ee74960190b2688d2455c8cfccf57846b0d595af4f2fd4492"
+        },
+        {
+            "File": "similarity_metadata.json",
+            "Size (KB)": 0.51,
+            "SHA256": "8d757d81a923fdd563a5805d6d53ebe84677f1b2fe4bf3ecc51816ecb114362a"
+        },
+        {
+            "File": "department_mapping.json",
+            "Size (KB)": 0.25,
+            "SHA256": "b5dbe93e5060211bdbd4aeb77fc2e7b457da6716a01dfd544ab5fd27fa8c343c"
+        },
+        {
+            "File": "ml_config.json",
+            "Size (KB)": 1.17,
+            "SHA256": "9707cf0209bd9b7abce6a547d7bbd9a5a0b2511e0fc0cd719d537102888824ed"
+        }
+    ]
+}
