@@ -1,0 +1,16 @@
+{
+    "version": "1.0.0",
+    "training_samples": 4763,
+    "testing_samples": 1191,
+    "category_accuracy": 0.9529806884970613,
+    "category_macro_f1": 0.9532561760335171,
+    "severity_accuracy": 0.4181360201511335,
+    "severity_macro_f1": 0.419373567702956,
+    "high_severity_recall": 0.470404984423676,
+    "high_to_low_error_rate": 0.18691588785046728,
+    "joint_accuracy": 0.3963056255247691,
+    "model_size_mb": 2.333160400390625,
+    "category_inference_ms": 1.9816169986734167,
+    "severity_inference_ms": 2.492380000621779,
+    "severity_admin_review_required": true
+}
