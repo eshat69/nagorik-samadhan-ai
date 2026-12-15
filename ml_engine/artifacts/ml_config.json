@@ -1,0 +1,38 @@
+{
+    "project_name": "Nagorik Samadhan AI",
+    "version": "1.0.0",
+    "framework": "scikit-learn",
+    "category": {
+        "enabled": true,
+        "model": "Linear SVM",
+        "model_file": "category_model.pkl",
+        "preprocessing_file": "category_preprocessing.pkl"
+    },
+    "severity": {
+        "enabled": true,
+        "model": "Logistic Regression",
+        "model_file": "severity_model.pkl",
+        "preprocessing_file": "severity_preprocessing.pkl",
+        "admin_review_required": true,
+        "automatic_priority_assignment": false
+    },
+    "similarity": {
+        "enabled": true,
+        "method": "Cosine Similarity",
+        "preprocessing_file": "similarity_preprocessing.pkl",
+        "top_k": 5,
+        "duplicate_review_threshold": 0.8,
+        "threshold_validated": false,
+        "automatic_duplicate_rejection": false
+    },
+    "department_recommendation": {
+        "enabled": true,
+        "mapping_file": "department_mapping.json",
+        "automatic_official_routing": false
+    },
+    "deployment": {
+        "framework": "Django",
+        "gpu_required": false,
+        "deep_learning_required": false
+    }
+}
