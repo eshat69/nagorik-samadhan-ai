@@ -1,19 +1,1403 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="bn">
 
 <head>
      <meta charset="UTF-8">
-     <title>Nagorik Samadhan AI</title>
+     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+     <meta name="theme-color" content="#006A4E">
+
+     <title>নাগরিক সমাধান AI | Nagorik Samadhan AI</title>
+
+     <!-- Google Fonts -->
+     <link rel="preconnect" href="https://fonts.googleapis.com">
+     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+     <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+     <!-- Bootstrap Icons -->
+     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+     <style>
+          :root {
+               --green: #006A4E;
+               --green-dark: #004d39;
+               --green-light: #eaf5f0;
+               --red: #F42A41;
+               --text: #24332e;
+               --muted: #64748b;
+               --surface: #ffffff;
+               --background: #f5f8f6;
+               --border: #e5ece8;
+               --shadow: 0 8px 28px rgba(0, 60, 42, .07);
+          }
+
+          * {
+               box-sizing: border-box;
+          }
+
+          html {
+               scroll-behavior: smooth;
+          }
+
+          body {
+               margin: 0;
+               font-family: 'Hind Siliguri', 'Inter', sans-serif;
+               background: var(--background);
+               color: var(--text);
+               transition: background .3s, color .3s;
+          }
+
+          body.dark {
+               --text: #e6f2ec;
+               --muted: #a8b9b1;
+               --surface: #14251e;
+               --background: #0d1914;
+               --border: #294237;
+               --green-light: #193a2c;
+               --shadow: 0 8px 28px rgba(0, 0, 0, .2);
+          }
+
+          a {
+               color: inherit;
+               text-decoration: none;
+          }
+
+          button,
+          a {
+               -webkit-tap-highlight-color: transparent;
+          }
+
+          button:focus-visible,
+          a:focus-visible {
+               outline: 3px solid #e5a900;
+               outline-offset: 3px;
+          }
+
+          .container {
+               width: min(1160px, 92%);
+               margin: auto;
+          }
+
+          .top-strip {
+               background: #004b38;
+               color: white;
+               padding: 8px 0;
+               font-size: 13px;
+          }
+
+          .top-inner,
+          .top-actions {
+               display: flex;
+               align-items: center;
+               justify-content: space-between;
+               gap: 14px;
+          }
+
+          .top-actions {
+               flex-wrap: wrap;
+          }
+
+          .utility-btn {
+               background: transparent;
+               border: 0;
+               color: white;
+               cursor: pointer;
+               font: inherit;
+               padding: 3px 6px;
+          }
+
+          .utility-btn:hover {
+               color: #b8f0d7;
+          }
+
+          .official {
+               display: inline-flex;
+               align-items: center;
+               gap: 6px;
+          }
+
+          .header {
+               background: var(--surface);
+               border-bottom: 1px solid var(--border);
+          }
+
+          .brand-row {
+               min-height: 88px;
+               display: flex;
+               align-items: center;
+               justify-content: space-between;
+               gap: 20px;
+          }
+
+          .brand {
+               display: flex;
+               align-items: center;
+               gap: 14px;
+          }
+
+          .brand-logo {
+               width: 55px;
+               height: 55px;
+               background: var(--green-light);
+               color: var(--green);
+               border-radius: 15px;
+               display: grid;
+               place-items: center;
+               font-size: 28px;
+          }
+
+          .brand h1 {
+               font-size: 23px;
+               line-height: 1.2;
+               margin: 0;
+               font-weight: 700;
+               color: var(--green);
+          }
+
+          .brand p {
+               margin: 5px 0 0;
+               font-size: 12px;
+               color: var(--muted);
+          }
+
+          .login-actions {
+               display: flex;
+               gap: 9px;
+          }
+
+          .btn {
+               display: inline-flex;
+               justify-content: center;
+               align-items: center;
+               gap: 8px;
+               padding: 11px 19px;
+               border-radius: 9px;
+               font-family: inherit;
+               font-size: 15px;
+               font-weight: 600;
+               cursor: pointer;
+               border: 1px solid transparent;
+               transition: .25s;
+          }
+
+          .btn-primary {
+               background: var(--green);
+               color: white;
+          }
+
+          .btn-primary:hover {
+               background: var(--green-dark);
+               transform: translateY(-2px);
+          }
+
+          .btn-outline {
+               color: var(--green);
+               border-color: var(--green);
+               background: transparent;
+          }
+
+          .btn-outline:hover {
+               background: var(--green-light);
+          }
+
+          .navbar {
+               position: sticky;
+               top: 0;
+               z-index: 20;
+               background: var(--surface);
+               border-bottom: 1px solid var(--border);
+               box-shadow: 0 3px 12px rgba(0, 0, 0, .025);
+          }
+
+          .nav-inner {
+               display: flex;
+               align-items: center;
+               justify-content: space-between;
+               min-height: 55px;
+               gap: 20px;
+          }
+
+          .nav-links {
+               display: flex;
+               align-items: center;
+               gap: 27px;
+          }
+
+          .nav-links a {
+               color: var(--text);
+               font-size: 15px;
+               font-weight: 500;
+          }
+
+          .nav-links a:hover {
+               color: var(--green);
+          }
+
+          .search {
+               display: flex;
+               align-items: center;
+               background: var(--background);
+               border: 1px solid var(--border);
+               border-radius: 8px;
+               padding: 0 10px;
+          }
+
+          .search input {
+               width: 145px;
+               padding: 9px 5px;
+               background: transparent;
+               border: 0;
+               outline: 0;
+               color: var(--text);
+               font: inherit;
+          }
+
+          .search button {
+               border: 0;
+               background: transparent;
+               color: var(--green);
+               cursor: pointer;
+               font-size: 17px;
+          }
+
+          .menu-toggle {
+               display: none;
+               border: 0;
+               background: transparent;
+               color: var(--green);
+               font-size: 25px;
+               cursor: pointer;
+          }
+
+          /* Hero */
+          .hero {
+               position: relative;
+               overflow: hidden;
+               background:
+                    radial-gradient(circle at 80% 40%, rgba(42, 177, 123, .22), transparent 30%),
+                    linear-gradient(120deg, #004b38, #006A4E 60%, #07845f);
+               color: white;
+               padding: 75px 0 85px;
+          }
+
+          .hero::before,
+          .hero::after {
+               content: "";
+               position: absolute;
+               border: 1px solid rgba(255, 255, 255, .13);
+               border-radius: 50%;
+               pointer-events: none;
+          }
+
+          .hero::before {
+               width: 440px;
+               height: 440px;
+               right: -100px;
+               top: -100px;
+          }
+
+          .hero::after {
+               width: 330px;
+               height: 330px;
+               right: -45px;
+               top: -45px;
+          }
+
+          .hero-grid {
+               position: relative;
+               z-index: 1;
+               display: grid;
+               grid-template-columns: 1.1fr .9fr;
+               align-items: center;
+               gap: 45px;
+          }
+
+          .hero-tag {
+               display: inline-flex;
+               align-items: center;
+               gap: 8px;
+               background: rgba(255, 255, 255, .13);
+               border: 1px solid rgba(255, 255, 255, .2);
+               border-radius: 30px;
+               padding: 7px 13px;
+               font-size: 13px;
+               margin-bottom: 18px;
+          }
+
+          .hero h2 {
+               font-size: clamp(35px, 5vw, 53px);
+               line-height: 1.22;
+               margin: 0 0 18px;
+               font-weight: 700;
+          }
+
+          .hero h2 span {
+               color: #a9efd0;
+          }
+
+          .hero-description {
+               color: rgba(255, 255, 255, .83);
+               font-size: 17px;
+               line-height: 1.8;
+               max-width: 580px;
+               margin-bottom: 26px;
+          }
+
+          .hero .btn-primary {
+               background: white;
+               color: var(--green);
+               padding: 13px 23px;
+          }
+
+          .hero .btn-primary:hover {
+               background: #e9f8f0;
+          }
+
+          .hero-visual {
+               min-height: 330px;
+               display: grid;
+               place-items: center;
+               perspective: 900px;
+          }
+
+          .globe {
+               width: min(290px, 70vw);
+               aspect-ratio: 1;
+               border-radius: 50%;
+               position: relative;
+               display: grid;
+               place-items: center;
+               background:
+                    radial-gradient(circle at 35% 30%, rgba(255, 255, 255, .35), transparent 13%),
+                    radial-gradient(circle at 50% 50%, #31a979 0%, #08714f 55%, #03442f 100%);
+               box-shadow:
+                    inset -25px -20px 45px rgba(0, 0, 0, .25),
+                    inset 10px 10px 30px rgba(255, 255, 255, .15),
+                    0 0 65px rgba(132, 255, 199, .2);
+               animation: float 5s ease-in-out infinite;
+               transform-style: preserve-3d;
+          }
+
+          .globe::before,
+          .globe::after {
+               content: "";
+               position: absolute;
+               border: 1px solid rgba(255, 255, 255, .25);
+               border-radius: 50%;
+               inset: 12%;
+               transform: rotateX(65deg);
+          }
+
+          .globe::after {
+               transform: rotateY(65deg);
+          }
+
+          .map-shape {
+               width: 105px;
+               height: 135px;
+               background: #b7f1d1;
+               clip-path: polygon(38% 0, 65% 8%, 76% 22%, 92% 29%, 78% 43%, 85% 58%, 68% 67%, 72% 84%, 49% 100%, 32% 83%, 15% 73%, 25% 55%, 9% 39%, 24% 24%);
+               filter: drop-shadow(0 0 9px rgba(255, 255, 255, .5));
+               transform: rotate(-12deg) translateZ(25px);
+          }
+
+          .map-dot {
+               position: absolute;
+               width: 9px;
+               height: 9px;
+               border-radius: 50%;
+               background: #fff;
+               box-shadow: 0 0 0 6px rgba(255, 255, 255, .13), 0 0 17px white;
+               animation: pulse 2s infinite;
+          }
+
+          .dot-one {
+               top: 34%;
+               left: 52%;
+          }
+
+          .dot-two {
+               top: 51%;
+               left: 61%;
+               animation-delay: .5s;
+          }
+
+          .dot-three {
+               top: 61%;
+               left: 42%;
+               animation-delay: 1s;
+          }
+
+          .hero-orbit {
+               position: absolute;
+               width: 340px;
+               height: 100px;
+               border: 1px solid rgba(255, 255, 255, .3);
+               border-radius: 50%;
+               transform: rotate(-25deg);
+          }
+
+          @keyframes float {
+
+               0%,
+               100% {
+                    transform: translateY(0) rotateY(-8deg);
+               }
+
+               50% {
+                    transform: translateY(-13px) rotateY(8deg);
+               }
+          }
+
+          @keyframes pulse {
+
+               0%,
+               100% {
+                    box-shadow: 0 0 0 5px rgba(255, 255, 255, .12), 0 0 15px white;
+               }
+
+               50% {
+                    box-shadow: 0 0 0 11px rgba(255, 255, 255, .04), 0 0 23px white;
+               }
+          }
+
+          /* Common sections */
+          .section {
+               padding: 70px 0;
+          }
+
+          .section-heading {
+               text-align: center;
+               margin-bottom: 35px;
+          }
+
+          .section-heading small {
+               color: var(--green);
+               font-weight: 700;
+               font-size: 13px;
+          }
+
+          .section-heading h2 {
+               margin: 8px 0;
+               font-size: 31px;
+               color: var(--text);
+          }
+
+          .section-heading p {
+               margin: 0;
+               color: var(--muted);
+          }
+
+          /* Services */
+          .services-grid {
+               display: grid;
+               grid-template-columns: repeat(3, 1fr);
+               gap: 20px;
+          }
+
+          .service-card {
+               padding: 25px;
+               background: var(--surface);
+               border: 1px solid var(--border);
+               border-radius: 15px;
+               box-shadow: var(--shadow);
+               transition: transform .25s, box-shadow .25s;
+          }
+
+          .service-card:hover {
+               transform: translateY(-7px);
+               box-shadow: 0 15px 35px rgba(0, 70, 48, .12);
+          }
+
+          .service-icon {
+               width: 51px;
+               height: 51px;
+               display: grid;
+               place-items: center;
+               background: var(--green-light);
+               color: var(--green);
+               border-radius: 13px;
+               font-size: 23px;
+               margin-bottom: 16px;
+          }
+
+          .service-card h3 {
+               font-size: 19px;
+               margin: 0 0 8px;
+          }
+
+          .service-card p {
+               color: var(--muted);
+               font-size: 14px;
+               line-height: 1.7;
+               margin: 0 0 14px;
+          }
+
+          .card-link {
+               color: var(--green);
+               font-weight: 700;
+               font-size: 14px;
+          }
+
+          /* Notice */
+          .notice-ticker {
+               background: var(--green-light);
+               border-block: 1px solid var(--border);
+               padding: 14px 0;
+          }
+
+          .ticker-inner {
+               display: flex;
+               align-items: center;
+               gap: 18px;
+          }
+
+          .ticker-label {
+               background: var(--green);
+               color: white;
+               padding: 7px 13px;
+               border-radius: 6px;
+               white-space: nowrap;
+               font-size: 13px;
+          }
+
+          .ticker-text {
+               color: var(--text);
+               overflow: hidden;
+               white-space: nowrap;
+               flex: 1;
+          }
+
+          .notice-grid {
+               display: grid;
+               grid-template-columns: 1fr 1fr;
+               gap: 22px;
+          }
+
+          .notice-panel,
+          .message-panel {
+               background: var(--surface);
+               border: 1px solid var(--border);
+               padding: 25px;
+               border-radius: 15px;
+               box-shadow: var(--shadow);
+          }
+
+          .panel-title {
+               display: flex;
+               justify-content: space-between;
+               align-items: center;
+               margin-bottom: 18px;
+          }
+
+          .panel-title h3 {
+               margin: 0;
+               font-size: 21px;
+          }
+
+          .notice-item {
+               display: flex;
+               align-items: center;
+               gap: 14px;
+               padding: 14px 0;
+               border-bottom: 1px solid var(--border);
+          }
+
+          .notice-item:last-child {
+               border-bottom: 0;
+          }
+
+          .date-badge {
+               background: var(--green-light);
+               color: var(--green);
+               border-radius: 9px;
+               min-width: 55px;
+               text-align: center;
+               padding: 7px 4px;
+               font-size: 12px;
+               font-weight: 700;
+          }
+
+          .notice-item p {
+               margin: 0;
+               font-size: 15px;
+          }
+
+          .notice-item small {
+               color: var(--muted);
+          }
+
+          /* Statistics */
+          .stats {
+               background: linear-gradient(120deg, #004b38, #006A4E);
+               color: white;
+          }
+
+          .stats-grid {
+               display: grid;
+               grid-template-columns: repeat(3, 1fr);
+               gap: 25px;
+               text-align: center;
+          }
+
+          .stat-item i {
+               font-size: 28px;
+               color: #a9efd0;
+          }
+
+          .stat-number {
+               font-size: 38px;
+               font-weight: 700;
+               margin: 8px 0 0;
+          }
+
+          .stat-item p {
+               color: rgba(255, 255, 255, .8);
+               margin: 0;
+          }
+
+          /* Message and news */
+          .message-content {
+               display: flex;
+               align-items: center;
+               gap: 20px;
+          }
+
+          .profile-placeholder {
+               width: 100px;
+               height: 110px;
+               border-radius: 12px;
+               background: var(--green-light);
+               color: var(--green);
+               display: grid;
+               place-items: center;
+               font-size: 45px;
+               flex-shrink: 0;
+          }
+
+          .message-content p {
+               color: var(--muted);
+               line-height: 1.8;
+               font-size: 14px;
+          }
+
+          .news-grid {
+               display: grid;
+               grid-template-columns: repeat(3, 1fr);
+               gap: 20px;
+          }
+
+          .news-card {
+               background: var(--surface);
+               border: 1px solid var(--border);
+               border-radius: 15px;
+               overflow: hidden;
+               box-shadow: var(--shadow);
+               transition: transform .25s;
+          }
+
+          .news-card:hover {
+               transform: translateY(-5px);
+          }
+
+          .news-image {
+               height: 150px;
+               display: grid;
+               place-items: center;
+               color: var(--green);
+               font-size: 42px;
+               background: linear-gradient(135deg, #d9eee4, #eef7f1);
+          }
+
+          .news-body {
+               padding: 19px;
+          }
+
+          .news-body small {
+               color: var(--green);
+               font-weight: 600;
+          }
+
+          .news-body h3 {
+               font-size: 18px;
+               margin: 9px 0;
+          }
+
+          .news-body p {
+               color: var(--muted);
+               font-size: 14px;
+          }
+
+          /* Important links */
+          .links-grid {
+               display: grid;
+               grid-template-columns: repeat(4, 1fr);
+               gap: 15px;
+          }
+
+          .important-link {
+               display: flex;
+               align-items: center;
+               gap: 10px;
+               padding: 18px;
+               background: var(--surface);
+               border: 1px solid var(--border);
+               border-radius: 12px;
+               color: var(--green);
+               font-weight: 600;
+               transition: .2s;
+          }
+
+          .important-link:hover {
+               transform: translateY(-3px);
+               box-shadow: var(--shadow);
+          }
+
+          /* Footer */
+          footer {
+               background: #073d31;
+               color: white;
+               padding: 45px 0 18px;
+          }
+
+          .footer-grid {
+               display: grid;
+               grid-template-columns: 1.3fr 1fr 1fr;
+               gap: 35px;
+          }
+
+          footer h3 {
+               font-size: 20px;
+               margin-top: 0;
+          }
+
+          footer p,
+          footer a {
+               color: #d0e2da;
+               font-size: 14px;
+               line-height: 1.9;
+          }
+
+          footer a:hover {
+               color: white;
+          }
+
+          .footer-bottom {
+               margin-top: 30px;
+               padding-top: 17px;
+               border-top: 1px solid rgba(255, 255, 255, .18);
+               text-align: center;
+               color: #c0d8ce;
+               font-size: 13px;
+          }
+
+          /* Scroll reveal */
+          .reveal {
+               opacity: 0;
+               transform: translateY(22px);
+               transition: opacity .55s ease-out, transform .55s ease-out;
+          }
+
+          .reveal.visible {
+               opacity: 1;
+               transform: translateY(0);
+          }
+
+          @media (prefers-reduced-motion: reduce) {
+
+               *,
+               *::before,
+               *::after {
+                    scroll-behavior: auto !important;
+                    animation: none !important;
+                    transition-duration: .01ms !important;
+               }
+
+               .reveal {
+                    opacity: 1;
+                    transform: none;
+               }
+          }
+
+          @media (max-width: 850px) {
+               .hero-grid {
+                    grid-template-columns: 1fr;
+                    text-align: center;
+               }
+
+               .hero-description {
+                    margin-inline: auto;
+               }
+
+               .hero-visual {
+                    min-height: 280px;
+               }
+
+               .services-grid,
+               .news-grid {
+                    grid-template-columns: repeat(2, 1fr);
+               }
+
+               .nav-links {
+                    display: none;
+                    position: absolute;
+                    top: 55px;
+                    left: 0;
+                    width: 100%;
+                    background: var(--surface);
+                    padding: 20px 5%;
+                    flex-direction: column;
+                    align-items: flex-start;
+                    border-bottom: 1px solid var(--border);
+               }
+
+               .nav-links.open {
+                    display: flex;
+               }
+
+               .menu-toggle {
+                    display: block;
+               }
+
+               .search {
+                    margin-left: auto;
+               }
+          }
+
+          @media (max-width: 600px) {
+               .top-inner {
+                    align-items: flex-start;
+                    flex-direction: column;
+               }
+
+               .brand h1 {
+                    font-size: 18px;
+               }
+
+               .brand p {
+                    font-size: 10px;
+               }
+
+               .brand-logo {
+                    width: 45px;
+                    height: 45px;
+               }
+
+               .login-actions .btn {
+                    padding: 8px 10px;
+                    font-size: 13px;
+               }
+
+               .hero {
+                    padding: 55px 0;
+               }
+
+               .hero h2 {
+                    font-size: 34px;
+               }
+
+               .hero-visual {
+                    min-height: 245px;
+               }
+
+               .globe {
+                    width: 220px;
+               }
+
+               .services-grid,
+               .news-grid,
+               .notice-grid,
+               .stats-grid,
+               .links-grid,
+               .footer-grid {
+                    grid-template-columns: 1fr;
+               }
+
+               .section {
+                    padding: 50px 0;
+               }
+
+               .section-heading h2 {
+                    font-size: 26px;
+               }
+
+               .message-content {
+                    align-items: flex-start;
+               }
+
+               .search input {
+                    width: 100px;
+               }
+
+               .ticker-inner {
+                    align-items: flex-start;
+               }
+          }
+     </style>
 </head>
 
 <body>
-     <h1>Nagorik Samadhan AI</h1>
-     <h2>Smart Citizen Complaint Management System</h2>
 
-     <p>Submit your complaint and let AI help identify
-          its category and priority.</p>
+     <a href="#main-content"
+          style="position:absolute;left:-9999px;top:5px;background:white;color:#006A4E;padding:10px;z-index:100"
+          id="skip-link">
+          মূল কনটেন্টে যান
+     </a>
 
-     <button>Submit Complaint</button>
+     <!-- Government top strip -->
+     <div class="top-strip">
+          <div class="container top-inner">
+               <span class="official">
+                    <i class="bi bi-shield-check"></i>
+                    গণপ্রজাতন্ত্রী বাংলাদেশ সরকার
+               </span>
+
+               <div class="top-actions">
+                    <button class="utility-btn" id="languageBtn" aria-label="Change language">BN / EN</button>
+                    <button class="utility-btn" id="increaseText" aria-label="Increase text size">A+</button>
+                    <button class="utility-btn" id="decreaseText" aria-label="Decrease text size">A-</button>
+                    <button class="utility-btn" id="themeBtn" aria-label="Toggle dark mode">
+                         <i class="bi bi-moon-stars"></i>
+                    </button>
+               </div>
+          </div>
+     </div>
+
+     <!-- Brand header -->
+     <header class="header">
+          <div class="container brand-row">
+               <div class="brand">
+                    <div class="brand-logo"><i class="bi bi-building"></i></div>
+                    <div>
+                         <h1 data-bn="নাগরিক সমাধান AI" data-en="Nagorik Samadhan AI">নাগরিক সমাধান AI</h1>
+                         <p data-bn="স্মার্ট নাগরিক অভিযোগ ব্যবস্থাপনা" data-en="Smart Citizen Complaint Management">
+                              স্মার্ট নাগরিক অভিযোগ ব্যবস্থাপনা</p>
+                    </div>
+               </div>
+
+               <div class="login-actions">
+                    <a href="/accounts/login/" class="btn btn-outline">
+                         <i class="bi bi-box-arrow-in-right"></i>
+                         <span data-bn="লগইন" data-en="Login">লগইন</span>
+                    </a>
+                    <a href="/accounts/register/" class="btn btn-primary">
+                         <i class="bi bi-person-plus"></i>
+                         <span data-bn="নিবন্ধন" data-en="Register">নিবন্ধন</span>
+                    </a>
+               </div>
+          </div>
+     </header>
+
+     <!-- Navigation -->
+     <nav class="navbar" aria-label="Main navigation">
+          <div class="container nav-inner">
+               <button class="menu-toggle" id="menuToggle" aria-label="Open navigation menu" aria-expanded="false">
+                    <i class="bi bi-list"></i>
+               </button>
+
+               <div class="nav-links" id="navLinks">
+                    <a href="#home" data-bn="হোম" data-en="Home">হোম</a>
+                    <a href="#services" data-bn="সেবাসমূহ" data-en="Services">সেবাসমূহ</a>
+                    <a href="#notices" data-bn="নোটিশ" data-en="Notices">নোটিশ</a>
+                    <a href="#news" data-bn="সংবাদ" data-en="News">সংবাদ</a>
+                    <a href="#contact" data-bn="যোগাযোগ" data-en="Contact">যোগাযোগ</a>
+               </div>
+
+               <form class="search" role="search"
+                    onsubmit="event.preventDefault(); alert('Search feature coming soon!');">
+                    <input type="search" placeholder="খুঁজুন..." aria-label="Search website">
+                    <button type="submit" aria-label="Search"><i class="bi bi-search"></i></button>
+               </form>
+          </div>
+     </nav>
+
+     <main id="main-content">
+
+          <!-- Hero -->
+          <section class="hero" id="home">
+               <div class="container hero-grid">
+                    <div class="reveal">
+                         <div class="hero-tag">
+                              <i class="bi bi-patch-check-fill"></i>
+                              AI-Powered Citizen Service Platform
+                         </div>
+
+                         <h2>
+                              আপনার অভিযোগ,<br>
+                              <span>আমাদের সমাধান</span>
+                         </h2>
+
+                         <p class="hero-description">
+                              সহজেই নাগরিক অভিযোগ জমা দিন। কৃত্রিম বুদ্ধিমত্তার মাধ্যমে
+                              অভিযোগের ধরন ও গুরুত্ব নির্ধারণ করুন এবং প্রতিটি ধাপের
+                              অগ্রগতি অনুসরণ করুন।
+                         </p>
+
+                         <a href="/complaints/submit/" class="btn btn-primary">
+                              <i class="bi bi-send"></i>
+                              অভিযোগ জমা দিন
+                              <i class="bi bi-arrow-right"></i>
+                         </a>
+                    </div>
+
+                    <div class="hero-visual reveal" aria-label="Decorative Bangladesh-inspired globe">
+                         <div class="hero-orbit"></div>
+                         <div class="globe">
+                              <div class="map-shape" aria-hidden="true"></div>
+                              <span class="map-dot dot-one"></span>
+                              <span class="map-dot dot-two"></span>
+                              <span class="map-dot dot-three"></span>
+                         </div>
+                    </div>
+               </div>
+          </section>
+
+          <!-- Quick services -->
+          <section class="section" id="services">
+               <div class="container">
+                    <div class="section-heading reveal">
+                         <small>OUR SERVICES</small>
+                         <h2>নাগরিক সেবাসমূহ</h2>
+                         <p>আপনার প্রয়োজনীয় সেবা সহজেই খুঁজে নিন</p>
+                    </div>
+
+                    <div class="services-grid">
+                         <article class="service-card reveal">
+                              <div class="service-icon"><i class="bi bi-file-earmark-plus"></i></div>
+                              <h3>নতুন অভিযোগ</h3>
+                              <p>আপনার সমস্যা বা অভিযোগ অনলাইনে জমা দিন।</p>
+                              <a href="/complaints/submit/" class="card-link">অভিযোগ করুন →</a>
+                         </article>
+
+                         <article class="service-card reveal">
+                              <div class="service-icon"><i class="bi bi-robot"></i></div>
+                              <h3>AI Classification</h3>
+                              <p>AI স্বয়ংক্রিয়ভাবে অভিযোগের ধরন ও সংশ্লিষ্ট বিভাগ শনাক্ত করবে।</p>
+                              <a href="/complaints/submit/" class="card-link">আরও জানুন →</a>
+                         </article>
+
+                         <article class="service-card reveal">
+                              <div class="service-icon"><i class="bi bi-lightning-charge"></i></div>
+                              <h3>গুরুত্ব নির্ধারণ</h3>
+                              <p>অভিযোগের গুরুত্ব Low, Medium অথবা High হিসেবে নির্ধারণ।</p>
+                              <a href="/complaints/submit/" class="card-link">আরও জানুন →</a>
+                         </article>
+
+                         <article class="service-card reveal">
+                              <div class="service-icon"><i class="bi bi-search"></i></div>
+                              <h3>অভিযোগ ট্র্যাকিং</h3>
+                              <p>আপনার Tracking ID দিয়ে অভিযোগের বর্তমান অবস্থা জানুন।</p>
+                              <a href="/complaints/track/" class="card-link">ট্র্যাক করুন →</a>
+                         </article>
+
+                         <article class="service-card reveal">
+                              <div class="service-icon"><i class="bi bi-files"></i></div>
+                              <h3>অভিযোগের ইতিহাস</h3>
+                              <p>আগের জমা দেওয়া অভিযোগ ও তার অগ্রগতি দেখুন।</p>
+                              <a href="/complaints/" class="card-link">দেখুন →</a>
+                         </article>
+
+                         <article class="service-card reveal">
+                              <div class="service-icon"><i class="bi bi-chat-dots"></i></div>
+                              <h3>সহায়তা ও যোগাযোগ</h3>
+                              <p>নাগরিক সেবা সম্পর্কে প্রয়োজনীয় তথ্য ও সহায়তা পান।</p>
+                              <a href="#contact" class="card-link">যোগাযোগ করুন →</a>
+                         </article>
+                    </div>
+               </div>
+          </section>
+
+          <!-- Notice ticker -->
+          <div class="notice-ticker">
+               <div class="container ticker-inner">
+                    <span class="ticker-label"><i class="bi bi-megaphone"></i> নোটিশ</span>
+                    <div class="ticker-text">
+                         নাগরিক সমাধান AI প্ল্যাটফর্মে আপনাকে স্বাগতম।
+                         অনলাইনে অভিযোগ জমা দিন এবং অগ্রগতি অনুসরণ করুন।
+                    </div>
+               </div>
+          </div>
+
+          <!-- Notices and leadership message -->
+          <section class="section" id="notices">
+               <div class="container notice-grid">
+                    <div class="notice-panel reveal">
+                         <div class="panel-title">
+                              <h3>সর্বশেষ নোটিশ</h3>
+                              <a href="#" class="card-link">সব দেখুন →</a>
+                         </div>
+
+                         <div class="notice-item">
+                              <div class="date-badge">১৬<br>ডিসে</div>
+                              <div>
+                                   <p>নাগরিক অভিযোগ ব্যবস্থাপনা সংক্রান্ত বিজ্ঞপ্তি</p>
+                                   <small>১৬ ডিসেম্বর ২০২৬</small>
+                              </div>
+                         </div>
+
+                         <div class="notice-item">
+                              <div class="date-badge">১২<br>ডিসে</div>
+                              <div>
+                                   <p>অনলাইন অভিযোগ জমা দেওয়ার নির্দেশিকা</p>
+                                   <small>১২ ডিসেম্বর ২০২৬</small>
+                              </div>
+                         </div>
+
+                         <div class="notice-item">
+                              <div class="date-badge">০৫<br>ডিসে</div>
+                              <div>
+                                   <p>নাগরিক সেবা ব্যবহারের নিয়মাবলি</p>
+                                   <small>০৫ ডিসেম্বর ২০২৬</small>
+                              </div>
+                         </div>
+                    </div>
+
+                    <div class="message-panel reveal">
+                         <div class="panel-title">
+                              <h3>আমাদের লক্ষ্য</h3>
+                              <i class="bi bi-chat-square-quote" style="font-size:25px;color:var(--green)"></i>
+                         </div>
+
+                         <div class="message-content">
+                              <div class="profile-placeholder">
+                                   <i class="bi bi-people"></i>
+                              </div>
+                              <div>
+                                   <strong>স্বচ্ছ ও জবাবদিহিমূলক নাগরিক সেবা</strong>
+                                   <p>
+                                        প্রযুক্তি ও কৃত্রিম বুদ্ধিমত্তার ব্যবহার করে নাগরিক অভিযোগ
+                                        ব্যবস্থাপনাকে আরও সহজ, দ্রুত এবং কার্যকর করাই আমাদের লক্ষ্য।
+                                   </p>
+                                   <small style="color:var(--green)">Nagorik Samadhan AI Team</small>
+                              </div>
+                         </div>
+                    </div>
+               </div>
+          </section>
+
+          <!-- Statistics -->
+          <section class="section stats">
+               <div class="container stats-grid">
+                    <div class="stat-item reveal">
+                         <i class="bi bi-people"></i>
+                         <div class="stat-number" data-target="0">০</div>
+                         <p>সেবা গ্রহণকারী নাগরিক</p>
+                    </div>
+                    <div class="stat-item reveal">
+                         <i class="bi bi-grid"></i>
+                         <div class="stat-number" data-target="6">০</div>
+                         <p>ডিজিটাল সেবা</p>
+                    </div>
+                    <div class="stat-item reveal">
+                         <i class="bi bi-geo-alt"></i>
+                         <div class="stat-number" data-target="64">০</div>
+                         <p>জেলা কভারেজ লক্ষ্য</p>
+                    </div>
+               </div>
+          </section>
+
+          <!-- News -->
+          <section class="section" id="news">
+               <div class="container">
+                    <div class="section-heading reveal">
+                         <small>UPDATES & INFORMATION</small>
+                         <h2>সংবাদ ও আপডেট</h2>
+                         <p>নাগরিক সেবা ব্যবস্থাপনার সর্বশেষ তথ্য</p>
+                    </div>
+
+                    <div class="news-grid">
+                         <article class="news-card reveal">
+                              <div class="news-image"><i class="bi bi-cpu"></i></div>
+                              <div class="news-body">
+                                   <small>প্রযুক্তি</small>
+                                   <h3>অভিযোগ ব্যবস্থাপনায় AI প্রযুক্তি</h3>
+                                   <p>কৃত্রিম বুদ্ধিমত্তার মাধ্যমে অভিযোগ শ্রেণিবিন্যাস ও বিশ্লেষণ।</p>
+                                   <a href="#" class="card-link">বিস্তারিত →</a>
+                              </div>
+                         </article>
+
+                         <article class="news-card reveal">
+                              <div class="news-image"><i class="bi bi-shield-check"></i></div>
+                              <div class="news-body">
+                                   <small>নাগরিক সেবা</small>
+                                   <h3>ডিজিটাল অভিযোগ ব্যবস্থাপনা</h3>
+                                   <p>নাগরিকদের অভিযোগ জমা ও ট্র্যাকিং প্রক্রিয়া আরও সহজ করা।</p>
+                                   <a href="#" class="card-link">বিস্তারিত →</a>
+                              </div>
+                         </article>
+
+                         <article class="news-card reveal">
+                              <div class="news-image"><i class="bi bi-bar-chart"></i></div>
+                              <div class="news-body">
+                                   <small>উদ্ভাবন</small>
+                                   <h3>স্মার্ট বাংলাদেশে নাগরিক অংশগ্রহণ</h3>
+                                   <p>ডিজিটাল প্ল্যাটফর্মে নাগরিক মতামত ও অংশগ্রহণের সুযোগ।</p>
+                                   <a href="#" class="card-link">বিস্তারিত →</a>
+                              </div>
+                         </article>
+                    </div>
+               </div>
+          </section>
+
+          <!-- Important links -->
+          <section class="section">
+               <div class="container">
+                    <div class="section-heading reveal">
+                         <small>USEFUL RESOURCES</small>
+                         <h2>গুরুত্বপূর্ণ লিংক</h2>
+                    </div>
+
+                    <div class="links-grid">
+                         <a href="https://bangladesh.gov.bd/" class="important-link" target="_blank" rel="noopener">
+                              <i class="bi bi-globe2"></i> জাতীয় তথ্য বাতায়ন
+                         </a>
+                         <a href="https://a2i.gov.bd/" class="important-link" target="_blank" rel="noopener">
+                              <i class="bi bi-lightbulb"></i> a2i
+                         </a>
+                         <a href="https://www.mygov.bd/" class="important-link" target="_blank" rel="noopener">
+                              <i class="bi bi-building"></i> myGov
+                         </a>
+                         <a href="https://www.grs.gov.bd/" class="important-link" target="_blank" rel="noopener">
+                              <i class="bi bi-chat-square-text"></i> GRS
+                         </a>
+                    </div>
+               </div>
+          </section>
+
+     </main>
+
+     <!-- Footer -->
+     <footer id="contact">
+          <div class="container">
+               <div class="footer-grid">
+                    <div>
+                         <h3>নাগরিক সমাধান AI</h3>
+                         <p>
+                              একটি AI-powered citizen complaint management platform.
+                              নাগরিক অভিযোগ ব্যবস্থাপনাকে সহজ, স্বচ্ছ ও কার্যকর করাই আমাদের লক্ষ্য।
+                         </p>
+                    </div>
+
+                    <div>
+                         <h3>দ্রুত লিংক</h3>
+                         <p><a href="#home">হোম</a></p>
+                         <p><a href="#services">সেবাসমূহ</a></p>
+                         <p><a href="#notices">নোটিশ</a></p>
+                         <p><a href="#news">সংবাদ</a></p>
+                    </div>
+
+                    <div>
+                         <h3>যোগাযোগ</h3>
+                         <p><i class="bi bi-geo-alt"></i> বাংলাদেশ</p>
+                         <p><i class="bi bi-envelope"></i> support@example.com</p>
+                         <p><i class="bi bi-telephone"></i> হেল্পলাইন: ১৬১২৩ (নমুনা)</p>
+                         <p><i class="bi bi-globe"></i> Official project website</p>
+                    </div>
+               </div>
+
+               <div class="footer-bottom">
+                    © 2026 Nagorik Samadhan AI. All rights reserved.
+                    <br>
+                    সর্বশেষ আপডেট: ১৬ ডিসেম্বর ২০২৬
+               </div>
+          </div>
+     </footer>
+
+     <script>
+          // Mobile navigation
+          const menuToggle = document.getElementById('menuToggle');
+          const navLinks = document.getElementById('navLinks');
+
+          menuToggle.addEventListener('click', () => {
+               const isOpen = navLinks.classList.toggle('open');
+               menuToggle.setAttribute('aria-expanded', String(isOpen));
+          });
+
+          navLinks.querySelectorAll('a').forEach(link => {
+               link.addEventListener('click', () => {
+                    navLinks.classList.remove('open');
+                    menuToggle.setAttribute('aria-expanded', 'false');
+               });
+          });
+
+          // Dark mode
+          document.getElementById('themeBtn').addEventListener('click', () => {
+               document.body.classList.toggle('dark');
+               const dark = document.body.classList.contains('dark');
+               document.getElementById('themeBtn').innerHTML =
+                    dark ? '<i class="bi bi-sun"></i>' : '<i class="bi bi-moon-stars"></i>';
+          });
+
+          // Font size
+          let fontSize = 16;
+
+          document.getElementById('increaseText').addEventListener('click', () => {
+               fontSize = Math.min(fontSize + 1, 21);
+               document.body.style.fontSize = fontSize + 'px';
+          });
+
+          document.getElementById('decreaseText').addEventListener('click', () => {
+               fontSize = Math.max(fontSize - 1, 13);
+               document.body.style.fontSize = fontSize + 'px';
+          });
+
+          // Bangla / English toggle
+          let currentLanguage = 'bn';
+
+          document.getElementById('languageBtn').addEventListener('click', () => {
+               currentLanguage = currentLanguage === 'bn' ? 'en' : 'bn';
+               document.documentElement.lang = currentLanguage;
+
+               document.querySelectorAll('[data-bn]').forEach(element => {
+                    element.textContent = element.dataset[currentLanguage];
+               });
+
+               document.getElementById('languageBtn').textContent =
+                    currentLanguage === 'bn' ? 'BN / EN' : 'EN / BN';
+          });
+
+          // Scroll reveal
+          const revealObserver = new IntersectionObserver(entries => {
+               entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                         entry.target.classList.add('visible');
+                         revealObserver.unobserve(entry.target);
+                    }
+               });
+          }, { threshold: 0.12 });
+
+          document.querySelectorAll('.reveal').forEach(element => {
+               revealObserver.observe(element);
+          });
+
+          // Animated statistics (placeholder values only)
+          const statsObserver = new IntersectionObserver(entries => {
+               entries.forEach(entry => {
+                    if (!entry.isIntersecting) return;
+
+                    const counter = entry.target;
+                    const target = Number(counter.dataset.target);
+                    const duration = 1200;
+                    const start = performance.now();
+
+                    function update(now) {
+                         const progress = Math.min((now - start) / duration, 1);
+                         const value = Math.floor(target * progress);
+                         counter.textContent = value.toLocaleString('bn-BD');
+
+                         if (progress < 1) requestAnimationFrame(update);
+                    }
+
+                    requestAnimationFrame(update);
+                    statsObserver.unobserve(counter);
+               });
+          }, { threshold: 0.6 });
+
+          document.querySelectorAll('.stat-number').forEach(counter => {
+               statsObserver.observe(counter);
+          });
+     </script>
+
 </body>
 
 </html>
