@@ -30,7 +30,6 @@ web development into an end-to-end application.
 - Provide data-driven analytical insights.
 
 ## Planned Features
-
 ### Artificial Intelligence and NLP
 
 - Bangla text preprocessing
