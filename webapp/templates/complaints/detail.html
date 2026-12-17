@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="bn">
+
+<head>
+     <meta charset="UTF-8">
+     <meta name="viewport" content="width=device-width, initial-scale=1">
+     <title>অভিযোগের বিস্তারিত | নাগরিক সমাধান AI</title>
+     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+     <style>
+          body {
+               min-height: 100vh;
+               color: #eafff3;
+               background: radial-gradient(circle at 15% 10%, #12a36a 0, transparent 40%),
+                    radial-gradient(circle at 85% 70%, #0b7a55 0, transparent 45%), #03291d;
+          }
+
+          .card {
+               color: inherit;
+               background: rgba(255, 255, 255, .1);
+               backdrop-filter: blur(22px);
+               -webkit-backdrop-filter: blur(22px);
+               border: 1px solid rgba(255, 255, 255, .22);
+               border-radius: 20px;
+               transition: transform .15s;
+          }
+
+          h2.text-success,
+          a:not(.btn),
+          a.text-success {
+               color: #8dffc4 !important;
+          }
+
+          input:not([type=checkbox]):not([type=hidden]),
+          select,
+          textarea {
+               width: 100%;
+               padding: .5rem .75rem;
+               border: 1px solid #ffffff55;
+               border-radius: 10px;
+               background: #ffffffe6;
+          }
+
+          code {
+               color: #8dffc4;
+               font-size: 1rem;
+               overflow-wrap: anywhere;
+          }
+     </style>
+</head>
+
+<body>
+     <div class="container py-5">
+          <div class="card shadow-sm p-4 mx-auto" style="max-width:650px">
+               <h2 class="text-success">অভিযোগের বিস্তারিত</h2>
+
+               <hr>
+
+               <h5>{{ complaint.title }}</h5>
+               <p>{{ complaint.description }}</p>
+
+               <p><strong>Tracking ID:</strong></p>
+               <code>{{ complaint.tracking_id }}</code>
+
+               <p class="mt-3">
+                    <strong>অবস্থা:</strong>
+                    {{ complaint.get_status_display }}
+               </p>
+
+               <p>
+                    <strong>গুরুত্ব:</strong>
+                    {{ complaint.get_severity_display }}
+               </p>
+
+               <p>
+                    <strong>জমা দেওয়ার তারিখ:</strong>
+                    {{ complaint.created_at }}
+               </p>
+
+               <a href="{% url 'my_complaints' %}" class="btn btn-success mt-3">
+                    আমার অভিযোগসমূহ
+               </a>
+          </div>
+     </div>
+     <script>
+          // 3D tilt for mouse users only, so the form stays steady on touch screens
+          const card = document.querySelector('.card');
+          if (matchMedia('(hover: hover) and (prefers-reduced-motion: no-preference)').matches) {
+               card.onpointermove = e => {
+                    const r = card.getBoundingClientRect();
+                    const x = (e.clientX - r.left) / r.width - .5;
+                    const y = (e.clientY - r.top) / r.height - .5;
+                    card.style.transform = `perspective(900px) rotateY(${x * 6}deg) rotateX(${-y * 6}deg)`;
+               };
+               card.onpointerleave = () => card.style.transform = '';
+          }
+     </script>
+</body>
+
+</html>
