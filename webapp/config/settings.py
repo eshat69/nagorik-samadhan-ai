@@ -11,7 +11,15 @@ https://docs.djangoproject.com/en/6.1/ref/settings/
 """
 
 from pathlib import Path
+import sys
 
+# Project root: D:\nagorik-samadhan-ai
+PROJECT_ROOT = Path(__file__).resolve().parent.parent.parent
+
+# Allow Django to import the ML engine
+if str(PROJECT_ROOT) not in sys.path:
+    sys.path.insert(0, str(PROJECT_ROOT))
+    
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
 
