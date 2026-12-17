@@ -38,6 +38,27 @@
                border-radius: 10px;
                background: #ffffffe6;
           }
+
+          .pw {
+               display: block;
+               position: relative;
+          }
+
+          .eye {
+               position: absolute;
+               top: 50%;
+               right: 6px;
+               transform: translateY(-50%);
+               display: flex;
+               padding: 6px;
+               border: 0;
+               background: none;
+               color: #03291d;
+          }
+
+          .eye[aria-pressed="false"] .slash {
+               display: none;
+          }
      </style>
 </head>
 
@@ -73,6 +94,28 @@
                };
                card.onpointerleave = () => card.style.transform = '';
           }
+          // Show / hide password
+          const icon = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path class="slash" d="M3 3l18 18"/></svg>`;
+          document.querySelectorAll('input[type=password]').forEach(input => {
+               const wrap = document.createElement('span');
+               wrap.className = 'pw';
+               input.before(wrap);
+               wrap.append(input);
+               input.style.paddingRight = '48px';
+
+               const eye = document.createElement('button');
+               eye.type = 'button';
+               eye.className = 'eye';
+               eye.innerHTML = icon;
+               eye.setAttribute('aria-label', 'পাসওয়ার্ড দেখান');
+               eye.setAttribute('aria-pressed', 'false');
+               eye.onclick = () => {
+                    const show = input.type === 'password';
+                    input.type = show ? 'text' : 'password';
+                    eye.setAttribute('aria-pressed', show);
+               };
+               wrap.append(eye);
+          });
      </script>
 </body>
 
