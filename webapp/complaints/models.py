@@ -56,6 +56,42 @@ class Complaint(models.Model):
         default='pending'
     )
 
+    # AI-generated predictions (separate from final admin decisions)
+
+    predicted_category = models.CharField(
+        max_length=100,
+        blank=True
+    )
+
+    suggested_severity = models.CharField(
+        max_length=10,
+        blank=True
+    )
+
+    recommended_department = models.CharField(
+        max_length=150,
+        blank=True
+    )
+
+    potential_duplicate = models.BooleanField(
+        default=False
+    )
+
+    duplicate_similarity = models.FloatField(
+        null=True,
+        blank=True
+    )
+
+    duplicate_status = models.CharField(
+        max_length=100,
+        blank=True
+    )
+
+    similar_complaints = models.JSONField(
+        default=list,
+        blank=True
+    )
+
     created_at = models.DateTimeField(auto_now_add=True)
 
     updated_at = models.DateTimeField(auto_now=True)
