@@ -19,7 +19,5 @@ class ComplaintAdmin(admin.ModelAdmin):
     )
 
     list_filter = ('status', 'severity', 'category')
-
     search_fields = ('title', 'description', 'tracking_id')
-
     readonly_fields = ('tracking_id', 'created_at', 'updated_at')
