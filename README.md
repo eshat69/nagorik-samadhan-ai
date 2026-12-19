@@ -2,6 +2,7 @@
 
 ### Bangla NLP-Powered Intelligent Citizen Grievance Management System
 
+
 ![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white)
 ![Django](https://img.shields.io/badge/Django-092E20?logo=django)
 ![Machine Learning](https://img.shields.io/badge/Machine%20Learning-orange)
