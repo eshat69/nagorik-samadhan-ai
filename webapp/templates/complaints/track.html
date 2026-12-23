@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>অভিযোগ ট্র্যাকিং</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            padding: 20px;
+            margin: 0;
+        }
+
+        .container {
+            max-width: 550px;
+            margin: 80px auto;
+            background: white;
+            padding: 35px;
+            border-radius: 16px;
+            box-shadow: 0 8px 30px #00000015;
+        }
+
+        h2 {
+            color: #166534;
+        }
+
+        input {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            margin: 15px 0;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            background: #15803d;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .error {
+            color: #b91c1c;
+            background: #fee2e2;
+            padding: 12px;
+            border-radius: 8px;
+        }
+
+        a {
+            color: #15803d;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>অভিযোগ ট্র্যাকিং</h2>
+
+    <p>আপনার অভিযোগের বর্তমান অবস্থা জানতে Tracking ID প্রদান করুন।</p>
+
+    {% if error %}
+        <p class="error">{{ error }}</p>
+    {% endif %}
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <label for="tracking_id">Tracking ID</label>
+
+        <input
+            id="tracking_id"
+            type="text"
+            name="tracking_id"
+            placeholder="আপনার Tracking ID লিখুন"
+            required
+        >
+
+        <button type="submit">
+            অভিযোগ অনুসন্ধান করুন
+        </button>
+    </form>
+
+    <p>
+        <a href="{% url 'my_complaints' %}">
+            আমার সকল অভিযোগ
+        </a>
+    </p>
+
+    <p>
+        <a href="/">← হোমপেজে ফিরে যান</a>
+    </p>
+
+</div>
+
+</body>
+</html>
