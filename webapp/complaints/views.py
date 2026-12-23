@@ -1,79 +1,6 @@
-# # from django.shortcuts import render
-
-# # Create your views here.
-
-
-# from django.shortcuts import render, redirect, get_object_or_404
-# from django.contrib.auth.decorators import login_required
-# from django.contrib import messages
-
-# from .forms import ComplaintForm
-# from .models import Complaint
-
-
-# @login_required
-# def submit_complaint(request):
-
-#     if request.method == 'POST':
-#         form = ComplaintForm(request.POST)
-
-#         if form.is_valid():
-#             complaint = form.save(commit=False)
-#             complaint.user = request.user
-#             complaint.save()
-
-#             messages.success(
-#                 request,
-#                 'আপনার অভিযোগ সফলভাবে জমা হয়েছে!'
-#             )
-
-#             return redirect(
-#                 'complaint_detail',
-#                 tracking_id=complaint.tracking_id
-#             )
-
-#     else:
-#         form = ComplaintForm()
-
-#     return render(
-#         request,
-#         'complaints/submit.html',
-#         {'form': form}
-#     )
-
-
-# @login_required
-# def my_complaints(request):
-
-#     complaints = Complaint.objects.filter(
-#         user=request.user
-#     ).order_by('-created_at')
-
-#     return render(
-#         request,
-#         'complaints/my_complaints.html',
-#         {'complaints': complaints}
-#     )
-
-
-# @login_required
-# def complaint_detail(request, tracking_id):
-
-#     complaint = get_object_or_404(
-#         Complaint,
-#         tracking_id=tracking_id,
-#         user=request.user
-#     )
-
-#     return render(
-#         request,
-#         'complaints/detail.html',
-#         {'complaint': complaint}
-#     )
-# ==========================================
-
 
 import logging
+from uuid import UUID
 
 from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth.decorators import login_required
@@ -87,6 +14,10 @@ from ml_engine.services.predictor import analyze_complaint
 
 logger = logging.getLogger(__name__)
 
+
+# ==========================================
+# 1. Complaint Submission and AI Analysis
+# ==========================================
 
 @login_required
 def submit_complaint(request):
@@ -177,6 +108,10 @@ def submit_complaint(request):
     )
 
 
+# ==========================================
+# 2. Complaint History
+# ==========================================
+
 @login_required
 def my_complaints(request):
 
@@ -191,28 +126,40 @@ def my_complaints(request):
     )
 
 
-# @login_required
-# def complaint_detail(request, tracking_id):
+# ==========================================
+# 3. Complaint Details
+# ==========================================
 
-#     complaint = get_object_or_404(
-#         Complaint,
-#         tracking_id=tracking_id,
-#         user=request.user
-#     )
+@login_required
+def complaint_detail(request, tracking_id):
 
-#     return render(
-#         request,
-#         'complaints/detail.html',
-#         {'complaint': complaint}
-#     )
+    complaint = get_object_or_404(
+        Complaint,
+        tracking_id=tracking_id,
+        user=request.user
+    )
+
+    return render(
+        request,
+        'complaints/detail.html',
+        {'complaint': complaint}
+    )
+
+
+# ==========================================
+# 4. Complaint Tracking
+# ==========================================
+
 @login_required
 def track_complaint(request):
-    from uuid import UUID
 
     error = None
 
     if request.method == 'POST':
-        tracking_id = request.POST.get('tracking_id', '').strip()
+
+        tracking_id = request.POST.get(
+            'tracking_id', ''
+        ).strip()
 
         try:
             tracking_id = UUID(tracking_id)
