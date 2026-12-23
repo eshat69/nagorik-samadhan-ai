@@ -191,17 +191,50 @@ def my_complaints(request):
     )
 
 
-@login_required
-def complaint_detail(request, tracking_id):
+# @login_required
+# def complaint_detail(request, tracking_id):
 
-    complaint = get_object_or_404(
-        Complaint,
-        tracking_id=tracking_id,
-        user=request.user
-    )
+#     complaint = get_object_or_404(
+#         Complaint,
+#         tracking_id=tracking_id,
+#         user=request.user
+#     )
+
+#     return render(
+#         request,
+#         'complaints/detail.html',
+#         {'complaint': complaint}
+#     )
+@login_required
+def track_complaint(request):
+    from uuid import UUID
+
+    error = None
+
+    if request.method == 'POST':
+        tracking_id = request.POST.get('tracking_id', '').strip()
+
+        try:
+            tracking_id = UUID(tracking_id)
+
+            complaint = Complaint.objects.filter(
+                tracking_id=tracking_id,
+                user=request.user
+            ).first()
+
+            if complaint:
+                return redirect(
+                    'complaint_detail',
+                    tracking_id=complaint.tracking_id
+                )
+
+            error = 'অভিযোগটি খুঁজে পাওয়া যায়নি।'
+
+        except ValueError:
+            error = 'সঠিক Tracking ID প্রদান করুন।'
 
     return render(
         request,
-        'complaints/detail.html',
-        {'complaint': complaint}
+        'complaints/track.html',
+        {'error': error}
     )
